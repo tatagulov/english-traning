@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Trainer Concept</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">English Trainer MVP</p>
+        <h1>Практика английских предложений</h1>
+        <p class="hero-copy">
+          Собирайте английские фразы пошагово, отслеживайте ошибки и фокусируйтесь на слабых темах.
+        </p>
+      </div>
+      <button id="resetProgressButton" class="ghost-button" type="button">Сбросить прогресс</button>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar card">
+        <section>
+          <p class="section-label">Урок</p>
+          <select id="lessonSelect" class="lesson-select"></select>
+          <button id="startLessonButton" class="primary-button" type="button">Начать урок</button>
+        </section>
+
+        <section class="sidebar-block">
+          <div class="panel-title-row">
+            <h2>Прогресс</h2>
+            <span id="lessonProgressBadge" class="badge">0/10</span>
+          </div>
+          <div class="progress-track">
+            <div id="lessonProgressBar" class="progress-fill"></div>
+          </div>
+          <p id="lessonSummary" class="muted">Выберите урок, чтобы начать тренировку.</p>
+        </section>
+
+        <section class="sidebar-block">
+          <h2>Краткая статистика</h2>
+          <div id="quickStats" class="quick-stats"></div>
+        </section>
+
+        <section class="sidebar-block">
+          <h2>Слабые темы</h2>
+          <div id="weakAreas" class="tag-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="card task-card">
+          <div class="panel-title-row">
+            <div>
+              <p class="section-label">Задание</p>
+              <h2 id="taskLessonTitle">Урок не начат</h2>
+            </div>
+            <span id="modeBadge" class="badge badge-accent">-</span>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <p>Выберите урок слева и нажмите «Начать урок».</p>
+          </div>
+
+          <div id="taskArea" class="task-area hidden">
+            <div class="sentence-panel">
+              <p class="sentence-label">Русское предложение</p>
+              <p id="russianSentence" class="sentence-ru"></p>
+            </div>
+
+            <div class="sentence-panel built-panel">
+              <div class="panel-title-row">
+                <p class="sentence-label">Собранная английская фраза</p>
+                <span id="stepCounter" class="step-counter"></span>
+              </div>
+              <div id="builtSentence" class="built-sentence"></div>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+            <div id="optionsGrid" class="options-grid"></div>
+
+            <div class="task-actions">
+              <button id="nextTaskButton" class="primary-button hidden" type="button">Следующее задание</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lessonCompleteCard" class="card hidden">
+          <div class="panel-title-row">
+            <div>
+              <p class="section-label">Итог урока</p>
+              <h2>Урок завершен</h2>
+            </div>
+            <span id="lessonCompleteBadge" class="badge badge-success"></span>
+          </div>
+          <div id="lessonResultStats" class="result-grid"></div>
+          <div id="lessonResultWeaknesses" class="tag-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <p class="section-label">Аналитика</p>
+              <h2>Подробная статистика</h2>
+            </div>
+          </div>
+          <div class="analytics-grid">
+            <section>
+              <h3>Ошибки по категориям</h3>
+              <div id="errorStats" class="stats-list"></div>
+            </section>
+            <section>
+              <h3>Проблемные слова</h3>
+              <div id="wordStats" class="stats-list"></div>
+            </section>
+            <section>
+              <h3>История попыток</h3>
+              <div id="attemptHistory" class="history-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
